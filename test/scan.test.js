@@ -9,11 +9,11 @@ const { vue2OnlyRanges, inRanges, vueSections } = require('../lib/sections');
 const fx = (n) => path.join(__dirname, 'fixtures', n);
 const ids = (r) => r.findings.map((f) => f.id + '@' + f.file + (f.line ? ':' + f.line : ''));
 
-test('bad-app（Vue 3）报出全部 11 类规则里的 10 类，且都是错误', () => {
+test('bad-app（Vue 3）报出全部 12 类规则，且都是错误', () => {
   const r = scan(fx('bad-app'));
   assert.equal(r.vueVersion, 3);
   const set = new Set(r.findings.map((f) => f.id));
-  for (const id of ['MIG001', 'MIG002', 'MIG003', 'MIG004', 'MIG005', 'MIG006', 'MIG007', 'MIG008', 'MIG009', 'MIG010', 'MIG011']) {
+  for (const id of ['MIG001', 'MIG002', 'MIG003', 'MIG004', 'MIG005', 'MIG006', 'MIG007', 'MIG008', 'MIG009', 'MIG010', 'MIG011', 'MIG012']) {
     assert.ok(set.has(id), '缺少 ' + id + '：' + ids(r).join(', '));
   }
   assert.ok(r.findings.every((f) => f.severity === 'error'));
@@ -42,6 +42,21 @@ test('vue2-app：同样的写法记为警告，退出不算错误', () => {
   assert.equal(r.summary.error, 0);
   assert.ok(r.summary.warn >= 4);
   assert.ok(r.findings.every((f) => f.severity === 'warn'));
+});
+
+test('MIG012：bad-app 的 store/index.js 报 new Vuex.Store 与 Vue.use(Vuex)，#ifdef VUE2 里的不报', () => {
+  const r = scan(fx('bad-app'));
+  const hits = r.findings.filter((f) => f.id === 'MIG012');
+  assert.deepEqual(hits.map((f) => f.file + ':' + f.line).sort(), ['store/index.js:3', 'store/index.js:4'], JSON.stringify(hits));
+  assert.ok(hits.every((f) => f.severity === 'error'));
+});
+
+test('MIG012：createStore / app.use(store) / 其他插件的 Vue.use 不报', () => {
+  assert.equal(d.findVuexVue2("import { createStore } from 'vuex'\nconst store = createStore({})\napp.use(store)").length, 0);
+  assert.equal(d.findVuexVue2('Vue.use(uView); Vue.use(VueRouter); myVue.use(Vuex)').length, 0);
+  assert.equal(d.findVuexVue2('Vue.use(Vuex)').length, 1);
+  assert.equal(d.findVuexVue2('new Vuex.Store({})').length, 1);
+  assert.equal(d.findVuexVue2('Vuex.Store').length, 0);
 });
 
 test('模板过滤器：|| 和字符串里的 | 不算', () => {

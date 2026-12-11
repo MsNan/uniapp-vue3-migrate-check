@@ -54,8 +54,9 @@ Ignore one line by putting the comment `migrate-check-ignore` on that line or th
 | MIG009 | `this.$mp` | `this.$scope` |
 | MIG010 | `v-if` and `v-for` on the same element | Move `v-if` to an outer `<template>`, or filter the list first |
 | MIG011 | `VUE_APP_*` in a Vue 3 project | `VITE_*` and `import.meta.env` |
+| MIG012 | `new Vuex.Store(`, `Vue.use(Vuex)` | `import { createStore } from 'vuex'` + `createStore({ ... })`, then `app.use(store)` in `main.js` |
 
-Not checked on purpose: the Promise-style API result difference (needs to know how the `.then` callback uses the value), the runtime order of `created` and `onLoad`, `Vue.use(`, `slot-scope`, `.sync`, and automatic code rewriting.
+Not checked on purpose: the Promise-style API result difference (needs to know how the `.then` callback uses the value), the runtime order of `created` and `onLoad`, generic `Vue.use(` (other plugins), `slot-scope`, `.sync`, and automatic code rewriting.
 
 ## Development
 

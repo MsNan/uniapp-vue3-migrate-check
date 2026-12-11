@@ -4,7 +4,7 @@
 [![npx](https://img.shields.io/badge/npx-github%3AMsNan%2Funiapp--vue3--migrate--check-green)](https://github.com/MsNan/uniapp-vue3-migrate-check)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-**uni-app Vue 2 → Vue 3 迁移自查**：一条命令列出项目里官方迁移文档写明「迁移到 Vue 3 必须适配」的 Vue 2 写法，例如 `new Vue()` 入口、`Vue.prototype`、CommonJS `require`、模板过滤器、旧插槽 `slot="xxx"`、`.native` 修饰符、`beforeDestroy` / `destroyed`、`this.$mp`、同一元素上的 `v-if` + `v-for`、根目录缺少 `index.html`、`VUE_APP_` 环境变量，并给出对应改法。
+**uni-app Vue 2 → Vue 3 迁移自查**：一条命令列出项目里官方迁移文档写明「迁移到 Vue 3 必须适配」的 Vue 2 写法，例如 `new Vue()` 入口、`Vue.prototype`、CommonJS `require`、模板过滤器、旧插槽 `slot="xxx"`、`.native` 修饰符、`beforeDestroy` / `destroyed`、`this.$mp`、同一元素上的 `v-if` + `v-for`、根目录缺少 `index.html`、`VUE_APP_` 环境变量、Vuex 3 的 `new Vuex.Store` / `Vue.use(Vuex)`，并给出对应改法。
 
 - 离线、零依赖、只用确定性规则，不联网、不上传代码、不调用 AI、不自动改代码
 - 每条规则都对应 [uni-app 官方 Vue2 迁移 Vue3 文档](https://uniapp.dcloud.net.cn/tutorial/migration-to-vue3.html)（部分附 Vue 3 迁移指南链接，`--rules` 查看）
@@ -82,13 +82,14 @@ npx -y github:MsNan/uniapp-vue3-migrate-check --rules
 | MIG009 | `this.$mp` | `this.$scope` | 「`$mp` 调整为 `$scope`」 |
 | MIG010 | 同一元素同时有 `v-if` 和 `v-for` | `v-if` 移到外层 `<template>`，或先过滤列表 | 「避免在同一元素上同时使用 v-if 与 v-for」：Vue3 中 v-if 总是优先于 v-for |
 | MIG011 | Vue 3 项目里的 `.env` 变量 `VUE_APP_*`，或代码里的 `process.env.VUE_APP_*` | `VITE_*` + `import.meta.env` | 「环境变量」：Vue 3 根目录 .env 文件必须 `VITE_` 开头。只在项目判定为 Vue 3 时检查 |
+| MIG012 | `new Vuex.Store(`、`Vue.use(Vuex)` | `import { createStore } from 'vuex'` + `createStore({ ... })`，`main.js` 里 `app.use(store)` | 「vuex 用法」：Vue 3 用 `createStore` 创建 store。`createStore`、`app.use(store)`、其他插件的 `Vue.use(xxx)` 不报 |
 
 级别：项目判定为 Vue 3 时以上都是错误；判定为 Vue 2 或无法判定时都是警告。
 
 **刻意不做**：
 - Promise 化 API 返回值的差异（Vue 2 的 `then` 收到 `[err, res]`，Vue 3 失败进 `catch`）：要判断 `.then` 回调怎么用返回值，静态误报风险高
 - `created` 与 `onLoad` 的先后顺序：运行时行为，静态看不出来
-- `Vue.use(`：uni-app 的 Vue 3 入口是否仍可用没有在官方迁移文档里明确写出，先不报
+- 其他插件的 `Vue.use(`：uni-app 的 Vue 3 入口是否仍可用没有在官方迁移文档里明确写出，先不报（只报 `Vue.use(Vuex)`，见 MIG012）
 - `slot-scope`、`.sync`：uni-app 官方迁移文档没有单列，先不报
 - 自动改写代码
 
