@@ -1,0 +1,15 @@
+.card {
+  ::v-deep .title {
+    font-weight: bold;
+  }
+  :deep(.title) {
+    color: #333;
+  }
+  >>> .title {
+    color: #666;
+  }
+}
+// /deep/ 只出现在注释里
+/* .card /deep/ .title {} */
+.icon { background: url(//cdn.example.com/deep/icon.png); }
+.deep { margin: 0; }

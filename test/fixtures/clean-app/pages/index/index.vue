@@ -24,3 +24,7 @@ export default {
   }
 }
 <\/script>
+<style lang="scss" scoped>
+.page ::v-deep .child {}
+.page :deep(.child) {}
+</style>

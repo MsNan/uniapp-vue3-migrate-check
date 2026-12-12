@@ -6,7 +6,7 @@ description: uni-app Vue 2 → Vue 3 迁移自查。用户要把 uni-app 项目�
 
 ## 什么时候用
 - 用户准备把 uni-app 项目从 Vue 2 升级到 Vue 3，想先知道哪些写法必须改
-- Vue 3 项目编译或运行时出现：过滤器不生效、`slot="xxx"` 内容不显示、`.native` 事件不触发、`destroyed` 不执行、`new Vue is not a constructor`、`require is not defined`、找不到 `index.html`
+- Vue 3 项目编译或运行时出现：过滤器不生效、`slot="xxx"` 内容不显示、`.native` 事件不触发、`destroyed` 不执行、`new Vue is not a constructor`、`require is not defined`、找不到 `index.html`、样式编译报 `SassError: expected selector`（`/deep/`）
 - 接手一个老项目，想判断它是 Vue 2 还是 Vue 3、离 Vue 3 还差哪些改动
 
 ## 步骤
@@ -32,6 +32,7 @@ description: uni-app Vue 2 → Vue 3 迁移自查。用户要把 uni-app 项目�
 - **MIG010**：同一元素同时有 `v-if` 和 `v-for` 时，把 `v-if` 放到外层 `<template v-for>`，或先用计算属性过滤列表。Vue 3 中 `v-if` 优先于 `v-for`。
 - **MIG011**：Vue 3 项目 `.env` 里 `VUE_APP_X` 改为 `VITE_X`，代码里 `process.env.VUE_APP_X` 改为 `import.meta.env.VITE_X`。
 - **MIG012**：`new Vuex.Store({...})` 改为 `import { createStore } from 'vuex'` + `createStore({...})`；删掉 `Vue.use(Vuex)`，在 `main.js` 的 `createApp` 里 `app.use(store)`。nvue 用到 Vuex 的 map 辅助方法时，`createApp` 返回值里还要 `return Vuex`。
+- **MIG013**：样式里的 `/deep/`（`.vue` / `.nvue` 的 `<style>`，以及 `.scss` / `.sass` / `.css` / `.less` / `.styl(us)` 文件）改为 `::v-deep`，例如 `.a /deep/ .b {}` → `.a ::v-deep .b {}`；或改成 `:deep(.b)`，例如 `.a :deep(.b) {}`。`::v-deep`、`:deep(`、`>>>` 不用改。
 
 ## 不要做
 - 不要自动改写整份 `main.js` 或批量替换生命周期名而不看上下文；逐条确认后再改。

@@ -30,3 +30,13 @@ export default {
   }
 }
 <\/script>
+<style lang="scss" scoped>
+.page /deep/ .child {
+  color: red;
+}
+/* 旧写法：.page /deep/ .old {} */
+/* #ifdef VUE2 */
+.legacy /deep/ .x {}
+/* #endif */
+.page ::v-deep .ok {}
+</style>

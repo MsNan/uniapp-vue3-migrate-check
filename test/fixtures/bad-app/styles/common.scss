@@ -1,0 +1,10 @@
+.card {
+  /deep/ .title {
+    font-weight: bold;
+  }
+}
+// 旧写法 /deep/ 已不用
+.card .title { /* migrate-check-ignore */
+  color: #333;
+}
+.ignored /deep/ .y {} // migrate-check-ignore

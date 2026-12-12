@@ -1,7 +1,7 @@
 {
   "name": "uniapp-vue3-migrate-check",
-  "version": "0.2.0",
-  "description": "uni-app Vue 2 → Vue 3 迁移自查：找出 new Vue 入口、Vue.prototype、CommonJS、过滤器、旧插槽 slot=\"xxx\"、.native、beforeDestroy/destroyed、this.$mp、同元素 v-if+v-for、缺少 index.html、VUE_APP_ 环境变量、Vuex 3 的 new Vuex.Store / Vue.use(Vuex) 等官方迁移文档写明要改的写法。离线、零依赖、确定性规则，附 Claude/Cursor 技能",
+  "version": "0.3.0",
+  "description": "uni-app Vue 2 → Vue 3 迁移自查：找出 new Vue 入口、Vue.prototype、CommonJS、过滤器、旧插槽 slot=\"xxx\"、.native、beforeDestroy/destroyed、this.$mp、同元素 v-if+v-for、缺少 index.html、VUE_APP_ 环境变量、Vuex 3 的 new Vuex.Store / Vue.use(Vuex)、Sass 深度选择器 /deep/ 等官方迁移文档写明要改的写法。离线、零依赖、确定性规则，附 Claude/Cursor 技能",
   "main": "lib/scan.js",
   "bin": {
     "uniapp-vue3-migrate-check": "bin/cli.js"

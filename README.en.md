@@ -4,7 +4,7 @@
 [![npx](https://img.shields.io/badge/npx-github%3AMsNan%2Funiapp--vue3--migrate--check-green)](https://github.com/MsNan/uniapp-vue3-migrate-check)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-**Offline migration checker for uni-app projects moving from Vue 2 to Vue 3.** One command lists Vue 2 patterns that the official uni-app migration guide says must be adapted: the `new Vue()` entry, `Vue.prototype`, CommonJS `require` / `module.exports`, template filters and the `filters` option, the legacy `slot="xxx"` attribute, the `.native` modifier, `beforeDestroy` / `destroyed`, `this.$mp`, `v-if` and `v-for` on the same element, a missing root `index.html`, and `VUE_APP_` env variables. Each finding includes the replacement.
+**Offline migration checker for uni-app projects moving from Vue 2 to Vue 3.** One command lists Vue 2 patterns that the official uni-app migration guide says must be adapted: the `new Vue()` entry, `Vue.prototype`, CommonJS `require` / `module.exports`, template filters and the `filters` option, the legacy `slot="xxx"` attribute, the `.native` modifier, `beforeDestroy` / `destroyed`, `this.$mp`, `v-if` and `v-for` on the same element, a missing root `index.html`, `VUE_APP_` env variables, Vuex 3 `new Vuex.Store` / `Vue.use(Vuex)`, and the Sass deep selector `/deep/`. Each finding includes the replacement.
 
 - Offline, zero dependencies, deterministic rules. No network, no uploads, no AI, no automatic rewrites.
 - Every rule cites the official [uni-app Vue 2 to Vue 3 migration guide](https://uniapp.dcloud.net.cn/tutorial/migration-to-vue3.html) (`--rules`).
@@ -55,8 +55,9 @@ Ignore one line by putting the comment `migrate-check-ignore` on that line or th
 | MIG010 | `v-if` and `v-for` on the same element | Move `v-if` to an outer `<template>`, or filter the list first |
 | MIG011 | `VUE_APP_*` in a Vue 3 project | `VITE_*` and `import.meta.env` |
 | MIG012 | `new Vuex.Store(`, `Vue.use(Vuex)` | `import { createStore } from 'vuex'` + `createStore({ ... })`, then `app.use(store)` in `main.js` |
+| MIG013 | `/deep/` in styles: `<style>` blocks of `.vue` / `.nvue` files, and standalone `.scss` / `.sass` / `.css` / `.less` / `.styl(us)` files | Replace with `::v-deep` (or `:deep(...)`). With dart-sass this fails with `SassError: expected selector`. `::v-deep`, `:deep(`, `>>>`, and `/deep/` inside comments, strings or `url(...)` are not flagged |
 
-Not checked on purpose: the Promise-style API result difference (needs to know how the `.then` callback uses the value), the runtime order of `created` and `onLoad`, generic `Vue.use(` (other plugins), `slot-scope`, `.sync`, and automatic code rewriting.
+Not checked on purpose: the Promise-style API result difference (needs to know how the `.then` callback uses the value), the runtime order of `created` and `onLoad`, generic `Vue.use(` (other plugins), `slot-scope`, `.sync`, the other dart-sass issues listed in the migration guide (`/` division deprecation warning, `calc` needing units), a node-sass dependency, and automatic code rewriting.
 
 ## Development
 
