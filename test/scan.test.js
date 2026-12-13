@@ -9,11 +9,11 @@ const { vue2OnlyRanges, inRanges, vueSections } = require('../lib/sections');
 const fx = (n) => path.join(__dirname, 'fixtures', n);
 const ids = (r) => r.findings.map((f) => f.id + '@' + f.file + (f.line ? ':' + f.line : ''));
 
-test('bad-app（Vue 3）报出全部 13 类规则，且都是错误', () => {
+test('bad-app（Vue 3）报出全部 14 类规则，且都是错误', () => {
   const r = scan(fx('bad-app'));
   assert.equal(r.vueVersion, 3);
   const set = new Set(r.findings.map((f) => f.id));
-  for (const id of ['MIG001', 'MIG002', 'MIG003', 'MIG004', 'MIG005', 'MIG006', 'MIG007', 'MIG008', 'MIG009', 'MIG010', 'MIG011', 'MIG012', 'MIG013']) {
+  for (const id of ['MIG001', 'MIG002', 'MIG003', 'MIG004', 'MIG005', 'MIG006', 'MIG007', 'MIG008', 'MIG009', 'MIG010', 'MIG011', 'MIG012', 'MIG013', 'MIG014']) {
     assert.ok(set.has(id), '缺少 ' + id + '：' + ids(r).join(', '));
   }
   assert.ok(r.findings.every((f) => f.severity === 'error'));

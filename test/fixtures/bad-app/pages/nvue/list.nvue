@@ -1,0 +1,17 @@
+<template>
+  <recycle-list for="(item, i) in longList" switch="type">
+    <cell-slot case="A">
+      <text>- A {{i}} -</text>
+    </cell-slot>
+    <cell-slot case="B">
+      <text>- B {{i}} -</text>
+    </cell-slot>
+  </recycle-list>
+</template>
+<script>
+export default {
+  data() {
+    return { longList: [] }
+  }
+}
+</script>

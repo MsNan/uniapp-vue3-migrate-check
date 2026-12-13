@@ -1,0 +1,17 @@
+<template>
+  <list>
+    <cell v-for="(item, i) in longList" :key="i">
+      <text>{{ item.title }}</text>
+    </cell>
+  </list>
+  <!-- 旧写法：<recycle-list for="item in longList"></recycle-list> -->
+  <recycle-list-item />
+  <view class="recycle-list" data-name="recycle-list">recycle-list</view>
+</template>
+<script>
+export default {
+  data() {
+    return { longList: [], tip: '<recycle-list>' }
+  }
+}
+</script>

@@ -1,0 +1,7 @@
+<template>
+  <recycle-list for="item in longList">
+    <cell-slot>
+      <text>{{ item.title }}</text>
+    </cell-slot>
+  </recycle-list>
+</template>

@@ -4,7 +4,7 @@
 [![npx](https://img.shields.io/badge/npx-github%3AMsNan%2Funiapp--vue3--migrate--check-green)](https://github.com/MsNan/uniapp-vue3-migrate-check)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-**uni-app Vue 2 → Vue 3 迁移自查**：一条命令列出项目里官方迁移文档写明「迁移到 Vue 3 必须适配」的 Vue 2 写法，例如 `new Vue()` 入口、`Vue.prototype`、CommonJS `require`、模板过滤器、旧插槽 `slot="xxx"`、`.native` 修饰符、`beforeDestroy` / `destroyed`、`this.$mp`、同一元素上的 `v-if` + `v-for`、根目录缺少 `index.html`、`VUE_APP_` 环境变量、Vuex 3 的 `new Vuex.Store` / `Vue.use(Vuex)`、Sass 深度选择器 `/deep/`，并给出对应改法。
+**uni-app Vue 2 → Vue 3 迁移自查**：一条命令列出项目里官方迁移文档写明「迁移到 Vue 3 必须适配」的 Vue 2 写法，例如 `new Vue()` 入口、`Vue.prototype`、CommonJS `require`、模板过滤器、旧插槽 `slot="xxx"`、`.native` 修饰符、`beforeDestroy` / `destroyed`、`this.$mp`、同一元素上的 `v-if` + `v-for`、根目录缺少 `index.html`、`VUE_APP_` 环境变量、Vuex 3 的 `new Vuex.Store` / `Vue.use(Vuex)`、Sass 深度选择器 `/deep/`、nvue 的 `recycle-list` 组件，并给出对应改法。
 
 - 离线、零依赖、只用确定性规则，不联网、不上传代码、不调用 AI、不自动改代码
 - 每条规则都对应 [uni-app 官方 Vue2 迁移 Vue3 文档](https://uniapp.dcloud.net.cn/tutorial/migration-to-vue3.html)（部分附 Vue 3 迁移指南链接，`--rules` 查看）
@@ -84,6 +84,7 @@ npx -y github:MsNan/uniapp-vue3-migrate-check --rules
 | MIG011 | Vue 3 项目里的 `.env` 变量 `VUE_APP_*`，或代码里的 `process.env.VUE_APP_*` | `VITE_*` + `import.meta.env` | 「环境变量」：Vue 3 根目录 .env 文件必须 `VITE_` 开头。只在项目判定为 Vue 3 时检查 |
 | MIG012 | `new Vuex.Store(`、`Vue.use(Vuex)` | `import { createStore } from 'vuex'` + `createStore({ ... })`，`main.js` 里 `app.use(store)` | 「vuex 用法」：Vue 3 用 `createStore` 创建 store。`createStore`、`app.use(store)`、其他插件的 `Vue.use(xxx)` 不报 |
 | MIG013 | 样式里的 `/deep/`：`.vue` / `.nvue` 的 `<style>` 区块（任意 lang），以及独立的 `.scss` / `.sass` / `.css` / `.less` / `.styl(us)` 文件 | 改为 `::v-deep`（或 `:deep(...)`） | 「sass预处理器」→「node-sass升级dart-sass常见问题及改进方法」：`SassError: expected selector. /deep/`，解决方案 `/deep/` 替换成 `::v-deep`。`::v-deep`、`:deep(`、`>>>` 不报；注释、字符串、`url(...)` 里的 `/deep/` 不报 |
+| MIG014 | 模板里的 `<recycle-list>` 开始标签（含 `RecycleList` / `recycleList`） | 官方没有给出替代写法；迁移前另行评估替代的列表方案，并在目标版本上实测 | 「vue3 nvue 暂不支持 recycle-list 组件」。[recycle-list 组件文档](https://uniapp.dcloud.net.cn/component/recycle-list.html)：app 端 nvue 专用组件。注释、`#ifdef VUE2` / `#ifndef VUE3` 区块、script 里的字符串、`<recycle-list-item>` 这类其他名字不报 |
 
 级别：项目判定为 Vue 3 时以上都是错误；判定为 Vue 2 或无法判定时都是警告。
 
@@ -92,6 +93,8 @@ npx -y github:MsNan/uniapp-vue3-migrate-check --rules
 - `created` 与 `onLoad` 的先后顺序：运行时行为，静态看不出来
 - 其他插件的 `Vue.use(`：uni-app 的 Vue 3 入口是否仍可用没有在官方迁移文档里明确写出，先不报（只报 `Vue.use(Vuex)`，见 MIG012）
 - `slot-scope`、`.sync`：uni-app 官方迁移文档没有单列，先不报
+- `v-model` 适配（自定义组件 `props.value` → `modelValue`、`$emit('input')` → `update:modelValue`）：prop 名叫 `value` 很常见，静态判断它是不是 `v-model` 的值误报风险高，先不报
+- 小程序平台 style 里的 `div`、`p` 等 HTML 标签选择器：官方限定在小程序平台，普通 Vue 网页后台合法使用这类选择器，先不报
 - dart-sass 的另外两个问题：「WARNING: Using / for division is deprecated」和 `calc` 特定情况需要带单位（`SassError: xxx and xxx are incompatible`），先不检查；也不检查依赖里是否装了 node-sass
 - 自动改写代码
 
