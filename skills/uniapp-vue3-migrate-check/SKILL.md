@@ -34,6 +34,7 @@ description: uni-app Vue 2 → Vue 3 迁移自查。用户要把 uni-app 项目�
 - **MIG012**：`new Vuex.Store({...})` 改为 `import { createStore } from 'vuex'` + `createStore({...})`；删掉 `Vue.use(Vuex)`，在 `main.js` 的 `createApp` 里 `app.use(store)`。nvue 用到 Vuex 的 map 辅助方法时，`createApp` 返回值里还要 `return Vuex`。
 - **MIG013**：样式里的 `/deep/`（`.vue` / `.nvue` 的 `<style>`，以及 `.scss` / `.sass` / `.css` / `.less` / `.styl(us)` 文件）改为 `::v-deep`，例如 `.a /deep/ .b {}` → `.a ::v-deep .b {}`；或改成 `:deep(.b)`，例如 `.a :deep(.b) {}`。`::v-deep`、`:deep(`、`>>>` 不用改。
 - **MIG014**：nvue 模板里的 `<recycle-list>`（官方：vue3 nvue 暂不支持 recycle-list 组件）。官方没有给出替代写法，不要擅自批量替换；告知用户需要另行评估替代的列表方案，并在目标版本上实测。
+- **MIG015**：某个 `.nvue` 用了从 `vuex` 导入的 `mapState` / `mapGetters` / `mapMutations` / `mapActions`，但 `main.js` 的 `createApp` 返回值里没有 `Vuex`（报告在 `main.js`）。在 `main.js` 里 `import Vuex from 'vuex'`，把 `return { app }` 改成 `return { app, Vuex }`。如果 `main.js` 还是 Vue 2 入口，迁移成 `createApp` 时一并加上。
 
 ## 不要做
 - 不要自动改写整份 `main.js` 或批量替换生命周期名而不看上下文；逐条确认后再改。

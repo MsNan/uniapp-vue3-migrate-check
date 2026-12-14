@@ -5,3 +5,11 @@
     </cell-slot>
   </recycle-list>
 </template>
+<script>
+import Vuex from 'vuex'
+export default {
+  computed: {
+    ...Vuex.mapGetters(['done'])
+  }
+}
+</script>
